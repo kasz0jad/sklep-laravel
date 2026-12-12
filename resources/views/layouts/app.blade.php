@@ -1,3 +1,17 @@
+{{--
+PLIK: resources/views/layouts/app.blade.php
+
+ZAWIERA:
+  - Wspólny szablon wszystkich stron: nagłówek z logo, wyszukiwarka, menu konta zależne od roli, koszyk z licznikiem, pasek kategorii, stopka
+  - Komunikaty: zielony po sukcesie (session 'success') i czerwony z błędami walidacji ($errors)
+  - Miejsce na skrypty podstron: @stack('scripts')
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Treść każdej strony: pozostałe widoki w resources/views (rozszerzają ten szablon przez @extends)
+  - Wyszukiwarka: ProductController::shop; kategorie: Product::CATEGORIES; wylogowanie: AuthController::logout
+  - Treść komunikatów błędów: lang/pl/validation.php
+  - Style: public/css/base.css, shop.css, forms.css, panel.css
+--}}
 <!DOCTYPE html>
 <html lang="pl">
 <head>

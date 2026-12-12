@@ -1,3 +1,14 @@
+{{--
+PLIK: resources/views/admin/orders/show.blade.php
+
+ZAWIERA:
+  - PANEL ZAMÓWIEŃ - SZCZEGÓŁY zamówienia (klient, adres, pozycje, status) i przycisk anulowania
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Dane: Admin/OrderController::show
+  - Anulowanie: Admin/OrderController::destroy
+  - Edycja: admin/orders/edit.blade.php
+--}}
 @extends('layouts.app')
 @section('title', 'Zamówienie #' . $order->id)
 

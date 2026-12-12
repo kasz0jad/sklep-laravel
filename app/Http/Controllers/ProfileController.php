@@ -1,5 +1,19 @@
 <?php
 
+/*
+ * PLIK: app/Http/Controllers/ProfileController.php
+ *
+ * ZAWIERA:
+ *   - KONTO KLIENTA: edit() pokazuje formularz z danymi, update() zapisuje zmianę danych, hasła (opcjonalnie) i adresu dostawy
+ *
+ * GDZIE SZUKAĆ RESZTY (połączone pliki):
+ *   - Formularz: resources/views/profile/edit.blade.php
+ *   - Adresy: routes/web.php (/profil, profile.edit, profile.update)
+ *   - Model i kolumny: app/Models/User.php, migracje add_phone_column_to_users_table i add_address_to_users_table
+ *   - Zapisany adres jest podpowiadany w kasie: resources/views/orders/checkout.blade.php (i OrderController::store zapisuje go przy 'zapisz adres')
+ *   - Link 'Konto': resources/views/layouts/app.blade.php
+ */
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;

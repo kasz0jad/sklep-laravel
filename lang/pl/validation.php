@@ -1,5 +1,18 @@
 <?php
 
+/*
+ * PLIK: lang/pl/validation.php
+ *
+ * ZAWIERA:
+ *   - Polskie komunikaty błędów walidacji (required, regex, unique, min...)
+ *   - Polskie nazwy pól w komunikatach ('attributes')
+ *
+ * GDZIE SZUKAĆ RESZTY (połączone pliki):
+ *   - Same reguły walidacji: w kontrolerach (validate() / validated())
+ *   - Wyświetlanie błędów: resources/views/layouts/app.blade.php (blok z $errors)
+ *   - Nowe pole w formularzu = dopisz jego polską nazwę w 'attributes'
+ */
+
 return [
     'required' => 'Pole :attribute jest wymagane.',
     'email' => 'Pole :attribute musi być poprawnym adresem e-mail.',

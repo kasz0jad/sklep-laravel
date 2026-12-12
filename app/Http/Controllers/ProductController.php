@@ -1,5 +1,26 @@
 <?php
 
+/*
+ * PLIK: app/Http/Controllers/ProductController.php
+ *
+ * ZAWIERA:
+ *   - SKLEP dla klienta i gości: shop() = lista produktów, wyszukiwarka (ochrona przed SQL Injection), filtr kategorii
+ *   - DODANIE PRODUKTU: create() pokazuje formularz, store() zapisuje (także zdjęcie)
+ *   - EDYCJA PRODUKTU: edit() i update() (wymiana zdjęcia)
+ *   - USUNIĘCIE PRODUKTU: destroy() (kasuje też zdjęcie)
+ *   - LISTA PRODUKTÓW dla moderatora / admina: index()
+ *   - REGUŁY WALIDACJI produktu (regex ceny, kategoria, zdjęcie): validated() na dole
+ *
+ * GDZIE SZUKAĆ RESZTY (połączone pliki):
+ *   - Widoki: resources/views/products/shop.blade.php (sklep), index, create, edit, _form (pola formularza)
+ *   - Adresy: routes/web.php ('/' = sklep, 'produkty/...' = CRUD, tylko role:moderator,admin)
+ *   - Model, kategorie i pola zapisywalne: app/Models/Product.php (CATEGORIES, #[Fillable])
+ *   - Kolumny: migracje create_products_table i add_image_and_category_to_products_table
+ *   - Zdjęcia: zapis w storage/app/public/products, dostęp przez public/storage (php artisan storage:link)
+ *   - Menu kategorii i wyszukiwarka w nagłówku: resources/views/layouts/app.blade.php
+ *   - Dodanie do koszyka: app/Http/Controllers/CartController.php
+ */
+
 namespace App\Http\Controllers;
 
 use App\Models\Product;

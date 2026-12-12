@@ -1,3 +1,13 @@
+{{--
+PLIK: resources/views/admin/users/index.blade.php
+
+ZAWIERA:
+  - CRUD UŻYTKOWNIKÓW - LISTA: tabela z przyciskami podgląd / edytuj / usuń (usunięcie = formularz DELETE)
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Dane i akcje: Admin/UserController (index, destroy); adresy: routes/web.php (Route::resource w grupie role:admin)
+  - Dodanie: admin/users/create.blade.php; edycja: admin/users/edit.blade.php
+--}}
 @extends('layouts.app')
 @section('title', 'Użytkownicy')
 

@@ -1,3 +1,12 @@
+/*
+PLIK: public/css/panel.css
+
+ZAWIERA:
+  - Panele i tabele (.table), znaczniki ról (.tag-admin...) i statusów zamówień (.tag-nowe, .tag-anulowane...), kafelki dashboardu
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Używany w admin/*, moderator/*, klient/*, orders/*, products/index, cart/index
+*/
 .toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; gap:10px; flex-wrap:wrap; }
 .toolbar h1 { margin:0; }
 .back { display:inline-block; margin-bottom:16px; font-size:14px; color:var(--mid); }

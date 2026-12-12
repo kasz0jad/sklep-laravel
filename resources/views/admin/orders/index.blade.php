@@ -1,3 +1,14 @@
+{{--
+PLIK: resources/views/admin/orders/index.blade.php
+
+ZAWIERA:
+  - PANEL ZAMÓWIEŃ - LISTA wszystkich zamówień (klient, suma, status) z przyciskami edytuj / anuluj
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Dane: Admin/OrderController::index; adresy: routes/web.php (admin.orders.*)
+  - Kolory statusów: public/css/panel.css (.tag-*)
+  - Szczegóły: admin/orders/show.blade.php
+--}}
 @extends('layouts.app')
 @section('title', 'Zamówienia')
 

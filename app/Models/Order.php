@@ -1,5 +1,20 @@
 <?php
 
+/*
+ * PLIK: app/Models/Order.php
+ *
+ * ZAWIERA:
+ *   - Tabela orders: właściciel, suma, status, dane dostawy
+ *   - Relacje: items() = pozycje zamówienia, user() = właściciel
+ *   - #[Fillable] = pola zamówienia zapisywalne masowo
+ *
+ * GDZIE SZUKAĆ RESZTY (połączone pliki):
+ *   - Tworzenie zamówienia: app/Http/Controllers/OrderController.php (store)
+ *   - Zmiana statusu i anulowanie: app/Http/Controllers/Admin/OrderController.php
+ *   - Pozycje: app/Models/OrderItem.php
+ *   - Kolumny: migracje create_orders_table, add_address_fields_to_orders_table, add_shipping_name_and_phone_to_orders_table
+ */
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;

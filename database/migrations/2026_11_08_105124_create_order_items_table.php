@@ -1,5 +1,17 @@
 <?php
 
+/*
+ * PLIK: database/migrations/2026_11_08_105124_create_order_items_table.php
+ *
+ * ZAWIERA:
+ *   - Utworzenie tabeli order_items (pozycje zamówień)
+ *
+ * GDZIE SZUKAĆ RESZTY (połączone pliki):
+ *   - Model: app/Models/OrderItem.php
+ *   - Użycie: OrderController::store
+ *   - Uruchamianie: php artisan migrate (stan: php artisan migrate:status). Nowa kolumna = NOWA migracja, nie edytuj uruchomionej.
+ */
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

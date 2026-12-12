@@ -1,3 +1,13 @@
+/*
+PLIK: public/css/base.css
+
+ZAWIERA:
+  - Style podstawowe: kolory marki (zmienne w :root), czcionki, kontener strony, linki, nagłówki
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Ładowany w layouts/app.blade.php (wszystkie strony)
+  - Pozostałe style: shop.css, forms.css, panel.css
+*/
 :root { --black:#111; --grey:#f5f5f5; --mid:#777; --line:#e5e5e5; --accent:#c8102e; --radius:8px; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }

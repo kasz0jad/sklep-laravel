@@ -1,5 +1,17 @@
 <?php
 
+/*
+ * PLIK: app/Http/Middleware/RoleMiddleware.php
+ *
+ * ZAWIERA:
+ *   - Kontrola ról: wpuszcza tylko zalogowanych z dozwoloną rolą, innym pokazuje błąd 403
+ *
+ * GDZIE SZUKAĆ RESZTY (połączone pliki):
+ *   - Które trasy są chronione i jakimi rolami: routes/web.php (role:klient, role:moderator,admin, role:admin)
+ *   - Rejestracja aliasu 'role': bootstrap/app.php
+ *   - Skąd bierze się rola: kolumna users.role (migracja add_role_to_users_table, model User, nadawana w AuthController::register lub w Admin/UserController)
+ */
+
 namespace App\Http\Middleware;
 
 use Closure;

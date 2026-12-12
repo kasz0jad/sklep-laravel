@@ -1,5 +1,17 @@
 <?php
 
+/*
+ * PLIK: bootstrap/app.php
+ *
+ * ZAWIERA:
+ *   - Rejestracja aliasu middleware 'role' (role => RoleMiddleware)
+ *   - Wskazanie pliku z trasami (routes/web.php)
+ *
+ * GDZIE SZUKAĆ RESZTY (połączone pliki):
+ *   - Co robi 'role': app/Http/Middleware/RoleMiddleware.php
+ *   - Gdzie jest używane: routes/web.php (Route::middleware([... 'role:admin']))
+ */
+
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;

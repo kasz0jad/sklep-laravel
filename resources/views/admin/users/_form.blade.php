@@ -1,3 +1,14 @@
+{{--
+PLIK: resources/views/admin/users/_form.blade.php
+
+ZAWIERA:
+  - Wspólne pola formularza użytkownika (dodawanie i edycja): imię, e-mail, telefon, hasło, rola (<select>)
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Wstawiany przez @include w admin/users/create i edit
+  - Reguły walidacji i lista dozwolonych ról: Admin/UserController (Rule::in) - nowa rola = dopisz w obu miejscach
+  - Pola zapisywalne: app/Models/User.php (#[Fillable])
+--}}
 <div class="field">
     <label>Imię</label>
     <input type="text" name="name" value="{{ old('name', $user->name ?? '') }}">

@@ -1,5 +1,21 @@
 <?php
 
+/*
+ * PLIK: app/Http/Controllers/CartController.php
+ *
+ * ZAWIERA:
+ *   - KOSZYK w sesji [id_produktu => ilość]: index() = podgląd i suma
+ *   - DODANIE DO KOSZYKA: add() (z kontrolą stanu magazynu)
+ *   - USUNIĘCIE Z KOSZYKA: remove()
+ *
+ * GDZIE SZUKAĆ RESZTY (połączone pliki):
+ *   - Widok koszyka: resources/views/cart/index.blade.php
+ *   - Przycisk 'Dodaj do koszyka': resources/views/products/shop.blade.php (trasa cart.add)
+ *   - Licznik koszyka w nagłówku: resources/views/layouts/app.blade.php
+ *   - Adresy: routes/web.php (/koszyk...)
+ *   - Dalszy ciąg (złożenie zamówienia, czyszczenie koszyka): app/Http/Controllers/OrderController.php (checkout, store)
+ */
+
 namespace App\Http\Controllers;
 
 use App\Models\Product;

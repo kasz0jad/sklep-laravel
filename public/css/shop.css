@@ -1,3 +1,12 @@
+/*
+PLIK: public/css/shop.css
+
+ZAWIERA:
+  - Wygląd sklepu: nagłówek, wyszukiwarka, menu kategorii, siatka kart produktów, stopka
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Używany w layouts/app.blade.php (nagłówek, kategorie, stopka) i products/shop.blade.php (karty)
+*/
 .topbar { background:var(--black); color:#fff; text-align:center; font-size:13px; padding:6px 10px; }
 .header { border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:10; }
 .header-row { display:flex; align-items:center; gap:24px; padding-top:12px; padding-bottom:12px; }

@@ -1,3 +1,13 @@
+{{--
+PLIK: resources/views/admin/users/edit.blade.php
+
+ZAWIERA:
+  - EDYCJA UŻYTKOWNIKA: strona z formularzem (metoda PUT)
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Pola formularza: resources/views/admin/users/_form.blade.php (wspólne z dodawaniem)
+  - Zapis i walidacja: Admin/UserController::update
+--}}
 @extends('layouts.app')
 @section('title', 'Edytuj użytkownika')
 

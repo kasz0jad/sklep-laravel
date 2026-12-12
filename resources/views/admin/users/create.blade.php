@@ -1,3 +1,13 @@
+{{--
+PLIK: resources/views/admin/users/create.blade.php
+
+ZAWIERA:
+  - DODANIE UŻYTKOWNIKA: strona z formularzem (przycisk 'Zapisz')
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Pola formularza: resources/views/admin/users/_form.blade.php (wspólne z edycją)
+  - Zapis i walidacja: Admin/UserController::store
+--}}
 @extends('layouts.app')
 @section('title', 'Dodaj użytkownika')
 

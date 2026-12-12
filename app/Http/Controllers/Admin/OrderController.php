@@ -1,5 +1,21 @@
 <?php
 
+/*
+ * PLIK: app/Http/Controllers/Admin/OrderController.php
+ *
+ * ZAWIERA:
+ *   - PANEL ZAMÓWIEŃ (admin): index() = wszystkie zamówienia, show() = szczegóły
+ *   - EDYCJA ZAMÓWIENIA: edit() i update() (dane dostawy + status z listy STATUSES)
+ *   - ANULOWANIE ('usunięcie'): destroy() = status 'anulowane', towar wraca do magazynu, rekord zostaje w bazie
+ *
+ * GDZIE SZUKAĆ RESZTY (połączone pliki):
+ *   - Widoki: resources/views/admin/orders/index, show, edit
+ *   - Adresy: routes/web.php (Route::resource('orders', AdminOrderController...) w grupie role:admin)
+ *   - Modele: app/Models/Order.php, Product.php (zwrot do magazynu)
+ *   - Skąd biorą się zamówienia: app/Http/Controllers/OrderController.php (store)
+ *   - Jak klient widzi status: resources/views/orders/index i show; kolory statusów: public/css/panel.css (.tag-*)
+ */
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;

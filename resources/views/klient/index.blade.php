@@ -1,3 +1,13 @@
+{{--
+PLIK: resources/views/klient/index.blade.php
+
+ZAWIERA:
+  - Strona startowa panelu klienta (skróty: sklep, koszyk, zamówienia, konto)
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Adres: routes/web.php (/klient, role:klient)
+  - Przekierowanie po logowaniu: trasa /dashboard w routes/web.php
+--}}
 @extends('layouts.app')
 @section('title', 'Moje konto')
 

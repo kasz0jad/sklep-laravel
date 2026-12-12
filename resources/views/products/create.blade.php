@@ -1,3 +1,14 @@
+{{--
+PLIK: resources/views/products/create.blade.php
+
+ZAWIERA:
+  - DODANIE PRODUKTU: strona z formularzem (enctype multipart = wysyłanie zdjęcia)
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Pola formularza (z podglądem zdjęcia): resources/views/products/_form.blade.php
+  - Zapis, walidacja i zapis zdjęcia: ProductController::store
+  - Pole w bazie: app/Models/Product.php (#[Fillable])
+--}}
 @extends('layouts.app')
 @section('title', 'Dodaj produkt')
 

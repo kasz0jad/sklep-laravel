@@ -1,3 +1,13 @@
+{{--
+PLIK: resources/views/admin/orders/edit.blade.php
+
+ZAWIERA:
+  - EDYCJA ZAMÓWIENIA: dane dostawy i wybór statusu
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Zapis i reguły walidacji: Admin/OrderController::update
+  - Lista statusów: STATUSES w Admin/OrderController
+--}}
 @extends('layouts.app')
 @section('title', 'Edytuj zamówienie #' . $order->id)
 

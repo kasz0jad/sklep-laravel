@@ -1,3 +1,13 @@
+{{--
+PLIK: resources/views/auth/register.blade.php
+
+ZAWIERA:
+  - REJESTRACJA: formularz (imię, e-mail, telefon, hasło + potwierdzenie)
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Obsługa i reguły walidacji: AuthController::showRegister i register; adres: routes/web.php (/register)
+  - Logowanie: resources/views/auth/login.blade.php
+--}}
 @extends('layouts.app')
 @section('title', 'Rejestracja')
 

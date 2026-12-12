@@ -1,5 +1,20 @@
 <?php
 
+/*
+ * PLIK: app/Models/User.php
+ *
+ * ZAWIERA:
+ *   - Tabela users: dane konta, rola, telefon, adres
+ *   - #[Fillable] = pola, które można zapisać przez create()/update() (nowa kolumna musi tu być dopisana)
+ *   - Automatyczne haszowanie hasła (casts, 'hashed')
+ *   - Skróty: isAdmin(), isModerator(), hasAddress()
+ *
+ * GDZIE SZUKAĆ RESZTY (połączone pliki):
+ *   - Rejestracja: app/Http/Controllers/AuthController.php; konto: ProfileController.php; CRUD admina: Admin/UserController.php
+ *   - Sprawdzanie roli: app/Http/Middleware/RoleMiddleware.php i resources/views/layouts/app.blade.php
+ *   - Kolumny: migracje create_users_table, add_role_to_users_table, add_phone_column_to_users_table, add_address_to_users_table
+ */
+
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;

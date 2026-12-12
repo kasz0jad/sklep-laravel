@@ -1,3 +1,14 @@
+{{--
+PLIK: resources/views/profile/edit.blade.php
+
+ZAWIERA:
+  - KONTO KLIENTA: formularz zmiany danych, hasła i zapisanego adresu
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Zapis i reguły: ProfileController::update (adres /profil w routes/web.php)
+  - Użycie adresu w kasie: orders/checkout.blade.php
+  - Pola w bazie: app/Models/User.php
+--}}
 @extends('layouts.app')
 @section('title', 'Moje konto')
 

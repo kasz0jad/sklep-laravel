@@ -1,3 +1,15 @@
+{{--
+PLIK: resources/views/admin/index.blade.php
+
+ZAWIERA:
+  - Strona startowa panelu admina (skróty: użytkownicy, produkty, zamówienia)
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Adres: routes/web.php (/admin, role:admin)
+  - Użytkownicy: Admin/UserController.php, resources/views/admin/users/*
+  - Zamówienia: Admin/OrderController.php, resources/views/admin/orders/*
+  - Produkty: ProductController.php
+--}}
 @extends('layouts.app')
 @section('title', 'Panel administratora')
 

@@ -1,3 +1,13 @@
+{{--
+PLIK: resources/views/orders/show.blade.php
+
+ZAWIERA:
+  - ZAMÓWIENIA KLIENTA - SZCZEGÓŁY zamówienia (pozycje, adres, status)
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Dane i blokada cudzych zamówień (403): OrderController::show
+  - Modele: Order.php i OrderItem.php
+--}}
 @extends('layouts.app')
 @section('title', 'Zamówienie #' . $order->id)
 

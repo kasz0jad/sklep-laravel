@@ -1,3 +1,14 @@
+{{--
+PLIK: resources/views/orders/index.blade.php
+
+ZAWIERA:
+  - ZAMÓWIENIA KLIENTA - LISTA swoich zamówień ze statusem
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Dane: OrderController::index (adres /zamowienia w routes/web.php)
+  - Szczegóły: orders/show.blade.php
+  - Kolory statusów: public/css/panel.css
+--}}
 @extends('layouts.app')
 @section('title', 'Moje zamówienia')
 

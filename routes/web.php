@@ -1,5 +1,19 @@
 <?php
 
+/*
+ * PLIK: routes/web.php
+ *
+ * ZAWIERA:
+ *   - Wszystkie adresy (URL) aplikacji i informacja, który kontroler je obsługuje
+ *   - Ochrona dostępu: grupy middleware (auth = zalogowany, role:klient / role:moderator,admin / role:admin)
+ *   - Strony publiczne (sklep, koszyk, kasa), rejestracja i logowanie, /dashboard (przekierowanie wg roli), profil, panele klienta / moderatora / admina
+ *
+ * GDZIE SZUKAĆ RESZTY (połączone pliki):
+ *   - Co dokładnie sprawdza 'role': app/Http/Middleware/RoleMiddleware.php (alias 'role' jest w bootstrap/app.php)
+ *   - Co robi dany adres: kontrolery w app/Http/Controllers (Auth, Product, Cart, Order, Profile, Admin/User, Admin/Order)
+ *   - Wygląd stron: resources/views; nazwy tras (->name) są używane w widokach jako route('nazwa')
+ */
+
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;

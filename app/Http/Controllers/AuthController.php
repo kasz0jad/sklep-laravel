@@ -1,5 +1,21 @@
 <?php
 
+/*
+ * PLIK: app/Http/Controllers/AuthController.php
+ *
+ * ZAWIERA:
+ *   - REJESTRACJA: showRegister() pokazuje formularz, register() waliduje, zapisuje użytkownika z rolą 'klient' i loguje go
+ *   - LOGOWANIE: showLogin() i login() (sprawdzenie e-maila i hasła)
+ *   - WYLOGOWANIE: logout()
+ *
+ * GDZIE SZUKAĆ RESZTY (połączone pliki):
+ *   - Formularze: resources/views/auth/register.blade.php i auth/login.blade.php
+ *   - Adresy: routes/web.php (/register, /login, /logout); po zalogowaniu trasa /dashboard wybiera panel wg roli (też w routes/web.php)
+ *   - Zapis i haszowanie hasła: app/Models/User.php (#[Fillable], cast 'hashed')
+ *   - Przycisk 'Wyloguj': resources/views/layouts/app.blade.php
+ *   - Treść komunikatów błędów: lang/pl/validation.php
+ */
+
 namespace App\Http\Controllers;
 
 use App\Models\User;

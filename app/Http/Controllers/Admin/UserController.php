@@ -1,5 +1,23 @@
 <?php
 
+/*
+ * PLIK: app/Http/Controllers/Admin/UserController.php
+ *
+ * ZAWIERA:
+ *   - CRUD UŻYTKOWNIKÓW (admin): index() = lista, show() = podgląd
+ *   - DODANIE UŻYTKOWNIKA: create() i store()
+ *   - EDYCJA UŻYTKOWNIKA: edit() i update() (puste hasło = bez zmiany hasła)
+ *   - USUNIĘCIE UŻYTKOWNIKA: destroy() (nie można usunąć siebie)
+ *   - Lista dozwolonych ról: Rule::in([...]) w store() i update()
+ *
+ * GDZIE SZUKAĆ RESZTY (połączone pliki):
+ *   - Widoki: resources/views/admin/users/index, show, create, edit i _form (pola formularza i lista ról w <select>)
+ *   - Adresy: routes/web.php (Route::resource('users', ...) w grupie role:admin, prefix /admin)
+ *   - Model i pola zapisywalne: app/Models/User.php
+ *   - Rejestracja zwykłego klienta (bez wyboru roli): app/Http/Controllers/AuthController.php
+ *   - Skrót do panelu: resources/views/admin/index.blade.php
+ */
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;

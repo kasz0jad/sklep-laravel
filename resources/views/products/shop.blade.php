@@ -1,3 +1,15 @@
+{{--
+PLIK: resources/views/products/shop.blade.php
+
+ZAWIERA:
+  - SKLEP: siatka produktów, wyniki wyszukiwarki i filtra kategorii, formularz 'Dodaj do koszyka'
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Dane: ProductController::shop
+  - Pole wyszukiwarki i menu kategorii: resources/views/layouts/app.blade.php
+  - Dodanie do koszyka: CartController::add
+  - Style: public/css/shop.css
+--}}
 @extends('layouts.app')
 @section('title', $category ?: 'Sklep')
 

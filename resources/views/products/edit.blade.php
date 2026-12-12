@@ -1,3 +1,13 @@
+{{--
+PLIK: resources/views/products/edit.blade.php
+
+ZAWIERA:
+  - EDYCJA PRODUKTU: strona z formularzem (metoda PUT)
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Pola formularza: resources/views/products/_form.blade.php (wspólne z dodawaniem)
+  - Zapis i wymiana zdjęcia: ProductController::update
+--}}
 @extends('layouts.app')
 @section('title', 'Edytuj produkt')
 

@@ -1,3 +1,14 @@
+{{--
+PLIK: resources/views/cart/index.blade.php
+
+ZAWIERA:
+  - KOSZYK: tabela produktów, ilości, sumy, przycisk usuwania i 'Przejdź do zamówienia'
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Dane: CartController::index; usuwanie: CartController::remove
+  - Dodawanie do koszyka: resources/views/products/shop.blade.php (CartController::add)
+  - Dalej: kasa - OrderController::checkout i orders/checkout.blade.php
+--}}
 @extends('layouts.app')
 @section('title', 'Koszyk')
 

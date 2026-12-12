@@ -1,5 +1,22 @@
 <?php
 
+/*
+ * PLIK: app/Http/Controllers/OrderController.php
+ *
+ * ZAWIERA:
+ *   - ZAMÓWIENIA KLIENTA: index() = lista swoich zamówień, show() = podgląd (tylko własnego, inaczej 403)
+ *   - KASA: checkout() = podsumowanie koszyka i formularz adresu (dostępne też dla gości)
+ *   - SKŁADANIE ZAMÓWIENIA: store() = walidacja adresu (regex), transakcja, kontrola i zmniejszenie magazynu, status 'nowe' (starsze 'nowe' -> 'w realizacji'), opcjonalny zapis adresu do konta
+ *
+ * GDZIE SZUKAĆ RESZTY (połączone pliki):
+ *   - Widoki: resources/views/orders/checkout.blade.php, index.blade.php, show.blade.php
+ *   - Koszyk (źródło danych): app/Http/Controllers/CartController.php (sesja 'cart')
+ *   - Modele: app/Models/Order.php, OrderItem.php, Product.php (magazyn), User.php (zapis adresu)
+ *   - Kolumny: migracje create_orders_table, create_order_items_table, add_address_fields_to_orders_table, add_shipping_name_and_phone_to_orders_table
+ *   - Adresy: routes/web.php (/kasa publiczna; /zamowienia tylko role:klient)
+ *   - Zamówienia od strony admina (podgląd, zmiana statusu, anulowanie): app/Http/Controllers/Admin/OrderController.php
+ */
+
 namespace App\Http\Controllers;
 
 use App\Models\Order;

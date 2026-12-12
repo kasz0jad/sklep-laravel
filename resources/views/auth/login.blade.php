@@ -1,3 +1,13 @@
+{{--
+PLIK: resources/views/auth/login.blade.php
+
+ZAWIERA:
+  - LOGOWANIE: formularz (e-mail, hasło)
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Obsługa: AuthController::showLogin i login; adres: routes/web.php (/login)
+  - Rejestracja: resources/views/auth/register.blade.php
+--}}
 @extends('layouts.app')     {{-- wstaw mnie w ten szablon --}}
 @section('title', 'Logowanie')      {{-- tytuł karty przeglądarki --}}
 

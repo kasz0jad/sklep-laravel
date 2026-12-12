@@ -1,3 +1,13 @@
+{{--
+PLIK: resources/views/moderator/index.blade.php
+
+ZAWIERA:
+  - Strona startowa panelu moderatora (skróty: lista produktów, dodanie produktu, sklep)
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Adres: routes/web.php (/moderator, role:moderator,admin)
+  - Produkty: ProductController.php i resources/views/products/*
+--}}
 @extends('layouts.app')
 @section('title', 'Panel moderatora')
 

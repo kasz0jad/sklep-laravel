@@ -1,3 +1,14 @@
+{{--
+PLIK: resources/views/orders/checkout.blade.php
+
+ZAWIERA:
+  - KASA: podsumowanie koszyka i formularz adresu dostawy; gość widzi najpierw wybór 'zaloguj / utwórz konto'; checkbox 'zapisz adres'
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Wyświetlenie: OrderController::checkout; złożenie zamówienia i walidacja pól: OrderController::store
+  - Zapisany adres klienta: app/Models/User.php (hasAddress), edycja adresu: ProfileController i profile/edit.blade.php
+  - Koszyk: CartController i cart/index.blade.php
+--}}
 @extends('layouts.app')
 @section('title', 'Zamówienie')
 

@@ -1,3 +1,13 @@
+{{--
+PLIK: resources/views/admin/users/show.blade.php
+
+ZAWIERA:
+  - CRUD UŻYTKOWNIKÓW - PODGLĄD jednego użytkownika
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Dane: Admin/UserController::show
+  - Edycja: admin/users/edit.blade.php
+--}}
 @extends('layouts.app')
 @section('title', 'Użytkownik')
 

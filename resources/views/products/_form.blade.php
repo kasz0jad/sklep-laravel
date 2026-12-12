@@ -1,3 +1,16 @@
+{{--
+PLIK: resources/views/products/_form.blade.php
+
+ZAWIERA:
+  - Wspólne pola formularza produktu (dodawanie i edycja): nazwa, opis, cena, magazyn, kategoria, zdjęcie
+  - Podgląd karty produktu na żywo (mały skrypt JS w @push('scripts'))
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Wstawiany przez @include w products/create i edit
+  - Reguły: ProductController::validated; kategorie: Product::CATEGORIES
+  - Nowe pole produktu: skopiuj blok <div class="field"> + dopisz w #[Fillable] w Product.php, w validated() i w migracji
+  - Skrypty trafiają do @stack('scripts') w layouts/app.blade.php
+--}}
 @php $currentImage = isset($product) && $product->image ? asset('storage/' . $product->image) : null; @endphp
 
 <div class="product-form">

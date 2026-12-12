@@ -1,3 +1,14 @@
+{{--
+PLIK: resources/views/products/index.blade.php
+
+ZAWIERA:
+  - LISTA PRODUKTÓW dla moderatora i admina: tabela z przyciskami edytuj / usuń
+
+GDZIE SZUKAĆ RESZTY (połączone pliki):
+  - Dane i usuwanie: ProductController (index, destroy)
+  - Dodanie: products/create.blade.php; edycja: products/edit.blade.php
+  - Adresy: routes/web.php (produkty/..., role:moderator,admin)
+--}}
 @extends('layouts.app')
 @section('title', 'Zarządzanie produktami')
 
