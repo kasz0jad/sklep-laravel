@@ -25,7 +25,9 @@ class CartController extends Controller
 {
     public function index()
     {
+        // koszyk = tablica [id_produktu => ilość] zapisana w SESJI (nie w bazie, działa też dla gościa)
         $cart = session('cart', []);
+        // jednym zapytaniem pobiera z bazy tylko produkty z koszyka
         $products = Product::whereIn('id', array_keys($cart))->get();
 
         $items = $products->map(fn ($p) => [
@@ -33,6 +35,7 @@ class CartController extends Controller
             'quantity' => $cart[$p->id],
             'subtotal' => $p->price * $cart[$p->id],
         ]);
+        // suma całego koszyka
         $total = $items->sum('subtotal');
 
         return view('cart.index', compact('items', 'total'));
@@ -40,16 +43,20 @@ class CartController extends Controller
 
     public function add(Request $request, Product $product)
     {
+        // ilość musi być liczbą całkowitą, co najmniej 1
         $request->validate(['quantity' => 'required|integer|min:1']);
 
         $cart = session('cart', []);
+        // ile już jest w koszyku (albo 0) + ile dodajemy teraz
         $quantity = ($cart[$product->id] ?? 0) + (int) $request->quantity;
 
+        // nie pozwala włożyć więcej, niż jest w magazynie
         if ($quantity > $product->stock) {
             return back()->withErrors(['quantity' => 'Brak wystarczającej ilości w magazynie.']);
         }
 
         $cart[$product->id] = $quantity;
+        // WAŻNE: zapis z powrotem do sesji - bez tej linii zmiana koszyka by przepadła
         session(['cart' => $cart]);
 
         return back()->with('success', 'Dodano do koszyka.');
@@ -58,6 +65,7 @@ class CartController extends Controller
     public function remove(Product $product)
     {
         $cart = session('cart', []);
+        // usuwa jeden produkt z tablicy koszyka
         unset($cart[$product->id]);
         session(['cart' => $cart]);
 

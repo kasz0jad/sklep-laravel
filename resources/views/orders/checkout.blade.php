@@ -30,6 +30,7 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
 </div>
 <div class="summary"><p class="total">Suma: {{ number_format($total, 2, ',', ' ') }} zł</p></div>
 
+{{-- @guest = widzi gość (niezalogowany): wybór zaloguj / utwórz konto; po @else zalogowany --}}
 @guest
     <div class="form-card narrow" style="margin-top:30px; text-align:center">
         <h2>Aby złożyć zamówienie, zaloguj się</h2>
@@ -42,6 +43,7 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
         </div>
     </div>
 @else
+    {{-- zamówienia składa tylko rola klient (tak samo chroni trasa orders.store w routes/web.php) --}}
     @if (auth()->user()->role === 'klient')
         @php $u = auth()->user(); @endphp
         <div class="form-card" style="margin-top:30px">
@@ -51,6 +53,7 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
                 <p class="muted">Wpisaliśmy Twoje zapisane dane. Możesz je zmienić tutaj lub na stałe w zakładce <a href="{{ route('profile.edit') }}"><strong>Konto</strong></a>.</p>
             @endif
 
+            {{-- wysyła do OrderController::store; nazwy pól shipping_... muszą się zgadzać z walidacją w tym kontrolerze --}}
             <form method="POST" action="{{ route('orders.store') }}">
                 @csrf
                 <div class="field">
@@ -99,6 +102,7 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
 
 @push('scripts')
 <script>
+// maska kodu pocztowego: wstawia myślnik po 2 cyfrach (np. 00-000)
 const postcode = document.getElementById('postcode');
 if (postcode) {
     postcode.addEventListener('input', function () {

@@ -22,10 +22,12 @@ class RoleMiddleware
 {
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
+        // $roles = role z trasy, np. role:moderator,admin -> ['moderator','admin']; odrzuca niezalogowanych i osoby bez dozwolonej roli (403)
         if (! $request->user() || ! in_array($request->user()->role, $roles)) {
             abort(403, 'Brak uprawnień.');
         }
 
+        // rola OK - przepuszcza żądanie dalej do kontrolera
         return $next($request);
     }
 }

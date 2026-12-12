@@ -14,6 +14,7 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
 @section('title', $category ?: 'Sklep')
 
 @section('content')
+{{-- $canBuy: kupować mogą goście i klienci; moderator i admin tylko przeglądają --}}
 @php $canBuy = ! auth()->check() || auth()->user()->role === 'klient'; @endphp
 
 @if ($category === '' && $search === '')
@@ -48,9 +49,11 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
                     <h3>{{ $product->name }}</h3>
                     <p class="price">{{ number_format($product->price, 2, ',', ' ') }} zł</p>
 
+                    {{-- stan magazynu 0 = 'Wyprzedane' bez przycisku --}}
                     @if ($product->stock <= 0)
                         <span class="soldout">Wyprzedane</span>
                     @elseif ($canBuy)
+                        {{-- dodaje do koszyka -> CartController::add (ilość z pola quantity) --}}
                         <form method="POST" action="{{ route('cart.add', $product) }}" class="add-form">
                             @csrf
                             <input type="number" name="quantity" value="1" min="1" max="{{ $product->stock }}">

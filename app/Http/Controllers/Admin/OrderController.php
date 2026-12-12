@@ -45,6 +45,7 @@ class OrderController extends Controller
 
     public function edit(Order $order)
     {
+        // anulowanego zamówienia nie wolno edytować
         if ($order->status === 'anulowane') {
             return redirect()->route('admin.orders.show', $order)
                 ->withErrors(['order' => 'Anulowanego zamówienia nie można edytować.']);
@@ -58,6 +59,7 @@ class OrderController extends Controller
 
     public function update(Request $request, Order $order)
     {
+        // to samo zabezpieczenie przy zapisie (ktoś mógłby wysłać formularz ręcznie)
         if ($order->status === 'anulowane') {
             return redirect()->route('admin.orders.show', $order)
                 ->withErrors(['order' => 'Anulowanego zamówienia nie można edytować.']);
@@ -70,9 +72,11 @@ class OrderController extends Controller
             'shipping_house_number' => ['required', 'regex:/^\d{1,4}[A-Za-z]?(\/\d{1,4}[A-Za-z]?)?$/'],
             'shipping_postcode' => ['required', 'regex:/^\d{2}-\d{3}$/', 'not_in:00-000'],
             'shipping_city' => ['required', 'string', 'max:100', 'regex:/^[\p{L}\s\.\-]+$/u'],
+            // status tylko z listy STATUSES
             'status' => ['required', Rule::in(self::STATUSES)],
         ]);
 
+        // zapisuje dane dostawy i status
         $order->update($data);
 
         return redirect()->route('admin.orders.show', $order)->with('success', 'Zamówienie zostało zmienione.');
@@ -81,6 +85,7 @@ class OrderController extends Controller
     // "Usunięcie" = anulowanie: zamówienie zostaje w bazie, towar wraca do magazynu
     public function destroy(Order $order)
     {
+        // transakcja: albo towar wróci do magazynu I status się zmieni, albo nic
         $cancelled = DB::transaction(function () use ($order) {
             // lockForUpdate blokuje zamówienie w transakcji
             $order = Order::whereKey($order->id)->lockForUpdate()->first();

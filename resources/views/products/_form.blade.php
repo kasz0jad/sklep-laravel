@@ -11,11 +11,13 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
   - Nowe pole produktu: skopiuj blok <div class="field"> + dopisz w #[Fillable] w Product.php, w validated() i w migracji
   - Skrypty trafiają do @stack('scripts') w layouts/app.blade.php
 --}}
+{{-- adres obecnego zdjęcia (przy edycji) - do podglądu --}}
 @php $currentImage = isset($product) && $product->image ? asset('storage/' . $product->image) : null; @endphp
 
 <div class="product-form">
     <div class="fields">
         <div class="field">
+            {{-- old('pole', domyślna): po błędzie walidacji wpisana wartość, przy edycji dotychczasowa z bazy ($product), przy dodawaniu pusta --}}
             <label>Nazwa</label>
             <input type="text" name="name" value="{{ old('name', $product->name ?? '') }}">
         </div>
@@ -42,6 +44,7 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
         </div>
         <div class="field">
             <label>Zdjęcie</label>
+            {{-- name='image' musi się zgadzać z regułą w ProductController::validated; formularz musi mieć enctype multipart (products/create i edit) --}}
             <input type="file" name="image" id="image" accept="image/*">
         </div>
     </div>
@@ -58,6 +61,7 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
     </aside>
 </div>
 
+{{-- skrypt trafia do @stack('scripts') na dole layouts/app.blade.php; pokazuje podgląd zdjęcia, nazwy i ceny na żywo --}}
 @push('scripts')
 <script>
 (function () {

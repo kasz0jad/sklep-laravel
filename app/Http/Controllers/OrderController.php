@@ -40,6 +40,7 @@ class OrderController extends Controller
         // Blokada - jeśli zamówienie nie jest użytkownika (nr zamówienia w adresie) -> daje error 403
         abort_unless($order->user_id === auth()->id(), 403);
 
+        // dociąga pozycje zamówienia (relacja items() w modelu Order)
         $order->load('items');
         return view('orders.show', compact('order'));
     }
@@ -71,6 +72,7 @@ class OrderController extends Controller
 
     public function store(Request $request)
     {
+        // reguły adresu dostawy; te same wzorce (regex) są w ProfileController i Admin/OrderController
         $shipping = $request->validate([
             // imie i nazwisko - litery (także polskie), spacje, myślnik
             'shipping_name' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\s\-]+$/u'],
@@ -102,6 +104,7 @@ class OrderController extends Controller
                     throw new RuntimeException('Koszyk jest pusty.');
                 }
 
+                // suma liczona z AKTUALNYCH cen z bazy (nie ufamy danym z przeglądarki)
                 $total = 0;
                 foreach ($products as $p) {
                     if ($cart[$p->id] > $p->stock) {
@@ -116,6 +119,7 @@ class OrderController extends Controller
                     ->where('status', 'nowe')
                     ->update(['status' => 'w realizacji']);
 
+                // zamówienie ze statusem 'nowe' i adresem dostawy
                 $order = Order::create([
                     'user_id' => auth()->id(),
                     'total' => $total,
@@ -131,6 +135,7 @@ class OrderController extends Controller
                 // pętla dla każdego produktu tworzy OrderItem i zmniejsza stan magazynu
                 foreach ($products as $p) {
                     $qty = $cart[$p->id];
+                    // pozycja zamówienia: kopiujemy nazwę i cenę, żeby późniejsza zmiana produktu nie zmieniła starych zamówień
                     OrderItem::create([
                         'order_id' => $order->id,
                         'product_id' => $p->id,
@@ -138,11 +143,13 @@ class OrderController extends Controller
                         'price' => $p->price,
                         'quantity' => $qty,
                     ]);
+                    // zmniejsza stan magazynu o zamówioną ilość
                     $p->decrement('stock', $qty);
                 }
 
                 return $order;
             });
+        // tu trafiają błędy zgłoszone przez throw w transakcji (transakcja jest już cofnięta)
         } catch (RuntimeException $e) {
             return redirect()->route('cart.index')->withErrors(['cart' => $e->getMessage()]);
         }

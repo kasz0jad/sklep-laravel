@@ -33,10 +33,12 @@ class ProductController extends Controller
     // Sklep (podgląd, filtr kategorii i wyszukiwarka)
     public function shop(Request $request)
     {
+        // q i kategoria pochodzą z adresu, np. /?q=bluza&kategoria=Kobieta
         $search = $request->query('q', '');
         $category = $request->query('kategoria', '');
 
         $products = Product::query()
+            // when(warunek, ...) dodaje filtr tylko gdy warunek jest prawdziwy; where() używa zapytania z parametrami = ochrona przed SQL Injection
             ->when($search !== '', fn ($q) => $q->where('name', 'like', '%' . $search . '%'))
             ->when($category !== '', fn ($q) => $q->where('category', $category))
             ->orderBy('name')
@@ -58,12 +60,15 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
+        // walidacja w jednym miejscu (metoda validated() na dole) - ta sama przy dodawaniu i edycji
         $data = $this->validated($request);
 
+        // jeśli dodano zdjęcie: plik ląduje w storage/app/public/products, a do bazy trafia tylko jego ścieżka
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('products', 'public');
         }
 
+        // zapisują się tylko pola z #[Fillable] w modelu Product (nowe pole trzeba tam dopisać!)
         Product::create($data);
 
         return redirect()->route('products.index')->with('success', 'Produkt został dodany.');
@@ -71,6 +76,7 @@ class ProductController extends Controller
 
     public function edit(Product $product)
     {
+        // $product znaleziony automatycznie po {product} z adresu (route model binding)
         return view('products.edit', compact('product'));
     }
 
@@ -80,11 +86,13 @@ class ProductController extends Controller
 
         if ($request->hasFile('image')) {
             if ($product->image) {
+                // przy nowym zdjęciu kasuje stare z dysku
                 Storage::disk('public')->delete($product->image);
             }
             $data['image'] = $request->file('image')->store('products', 'public');
         }
 
+        // aktualizuje rekord w bazie
         $product->update($data);
 
         return redirect()->route('products.index')->with('success', 'Produkt został zmieniony.');
@@ -96,6 +104,7 @@ class ProductController extends Controller
             Storage::disk('public')->delete($product->image);
         }
 
+        // usuwa produkt z bazy (w starych zamówieniach zostaje kopia nazwy i ceny z order_items)
         $product->delete();
 
         return redirect()->route('products.index')->with('success', 'Produkt został usunięty.');
@@ -106,9 +115,12 @@ class ProductController extends Controller
         return $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
+            // regex: 1-6 cyfr, opcjonalnie kropka i 1-2 cyfry po niej (np. 19.99)
             'price' => ['required', 'regex:/^\d{1,6}(\.\d{1,2})?$/'],
             'stock' => 'required|integer|min:0',
+            // tylko kategoria z listy Product::CATEGORIES
             'category' => ['nullable', Rule::in(Product::CATEGORIES)],
+            // musi być obrazem, maksymalnie 2 MB (max:2048 = KB)
             'image' => ['nullable', 'image', 'max:2048'],
         ]);
     }

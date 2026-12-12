@@ -20,8 +20,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
+// pola produktu zapisywalne przez create()/update() - nowa kolumna musi być tu dopisana
 #[Fillable(['name', 'description', 'price', 'stock', 'image', 'category'])]
 class Product extends Model
 {
+    // jedna lista kategorii: korzysta z niej walidacja (ProductController), formularz (products/_form) i menu (layouts/app)
     public const CATEGORIES = ['Kobieta', 'Mężczyzna', 'Dzieci', 'Dom', 'Akcesoria'];
 }

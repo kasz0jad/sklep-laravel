@@ -29,6 +29,7 @@ class UserController extends Controller
 {
     public function index()
     {
+        // READ: wszyscy użytkownicy posortowani po id
         $users = User::orderBy('id')->get();
         return view('admin.users.index', compact('users'));
     }
@@ -49,7 +50,9 @@ class UserController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\s\-]+$/u'],
             'email' => 'required|email|unique:users,email',
+            // hasło zahaszuje się samo (cast 'hashed' w modelu User)
             'password' => 'required|string|min:8',
+            // rola tylko z listy - nową rolę dopisz tutaj, w update() i w resources/views/admin/users/_form.blade.php
             'role' => ['required', Rule::in(['klient', 'moderator', 'admin'])],
             'phone' => ['nullable', 'regex:/^\d{9}$/'],
         ]);
@@ -71,7 +74,9 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\s\-]+$/u'],
             // "Rule::unique('users', 'email')->ignore($user->id)" oznacza: email musi być unikalny z wyjątkiem tego użytkownika (przy edycji, np. numeru telefonu - zapisuje też email i bez tego uznało by za duplikat w bazie)
             'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id)],
+            // przy edycji hasło jest opcjonalne
             'password' => 'nullable|string|min:8',
+            // ta sama lista ról co w store()
             'role' => ['required', Rule::in(['klient', 'moderator', 'admin'])],
             'phone' => ['nullable', 'regex:/^\d{9}$/'],
         ]);
@@ -81,6 +86,7 @@ class UserController extends Controller
             unset($data['password']);
         }
 
+        // zapisuje zmiany (pola z #[Fillable] w User)
         $user->update($data);
 
         return redirect()->route('admin.users.index')->with('success', 'Dane użytkownika zostały zmienione.');
@@ -93,6 +99,7 @@ class UserController extends Controller
             return back()->withErrors(['delete' => 'Nie możesz usunąć własnego konta.']);
         }
 
+        // DELETE: usuwa użytkownika; jego zamówienia znikają razem z nim (cascadeOnDelete w migracji orders)
         $user->delete();
 
         return redirect()->route('admin.users.index')->with('success', 'Użytkownik został usunięty.');

@@ -23,10 +23,12 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
 </div>
 <div class="field">
     <label>Hasło {{ isset($user) ? '(puste = bez zmiany)' : '(min. 8 znaków)' }}</label>
+    {{-- hasła nie odtwarzamy po błędzie (brak old) ze względów bezpieczeństwa --}}
     <input type="password" name="password">
 </div>
 <div class="field">
     <label>Rola</label>
+    {{-- lista ról musi się zgadzać z Rule::in w Admin/UserController --}}
     <select name="role">
         @foreach (['klient', 'moderator', 'admin'] as $role)
             <option value="{{ $role }}" @selected(old('role', $user->role ?? 'klient') === $role)>{{ $role }}</option>

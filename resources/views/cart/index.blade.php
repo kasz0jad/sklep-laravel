@@ -38,6 +38,7 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
                     <td>
                         <form method="POST" action="{{ route('cart.remove', $item['product']) }}">
                             @csrf
+                            {{-- przeglądarka wysyła tylko GET/POST, więc @method udaje DELETE wymagany przez trasę cart.remove --}}
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm">Usuń</button>
                         </form>
@@ -49,6 +50,7 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
 
     <div class="summary">
         <p class="total">Suma: {{ number_format($total, 2, ',', ' ') }} zł</p>
+        {{-- do kasy: gość zobaczy tam wybór logowania (OrderController::checkout) --}}
         <a href="{{ route('checkout') }}" class="btn btn-block">Przejdź do zamówienia</a>
     </div>
 @endif

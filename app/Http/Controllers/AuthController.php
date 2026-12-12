@@ -33,22 +33,29 @@ class AuthController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\s\-]+$/u'],
+            // unique:users,email = e-mail nie może się powtórzyć w tabeli users
             'email' => 'required|email|unique:users,email',
             'phone' => ['nullable', 'regex:/^\d{9}$/'],
+            // confirmed = musi się zgadzać z polem password_confirmation z formularza
             'password' => 'required|string|min:8|confirmed',
         ]);
 
+        // zapis do bazy przez Eloquent (zapytanie z parametrami = ochrona przed SQL Injection); hasło zahaszuje się samo (cast 'hashed' w User)
         $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'phone' => $data['phone'] ?? null,
             'password' => $data['password'],
+            // rolę nadajemy w kodzie, NIE z formularza - inaczej ktoś mógłby wysłać role=admin
             'role' => 'klient',
         ]);
 
+        // od razu loguje nowo zarejestrowanego użytkownika
         Auth::login($user);
+        // nowy identyfikator sesji po zalogowaniu (ochrona przed przejęciem sesji)
         $request->session()->regenerate();
 
+        // wraca tam, gdzie użytkownik chciał wejść przed zalogowaniem (np. do kasy); jeśli nigdzie - /dashboard, który wybiera panel wg roli (routes/web.php)
         return redirect()->intended('/dashboard');
     }
 
@@ -64,18 +71,21 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
+        // sprawdza e-mail i porównuje hasło z hashem zapisanym w bazie
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
             return redirect()->intended('/dashboard');
         }
 
         return back()->withErrors([
+            // jeden komunikat dla złego e-maila i złego hasła - nie zdradza, który z nich jest błędny
             'email' => 'Nieprawidłowy e-mail lub hasło.',
         ])->onlyInput('email');
     }
 
     public function logout(Request $request)
     {
+        // wylogowanie: kończy logowanie, unieważnia sesję (znika też koszyk) i odnawia token CSRF
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

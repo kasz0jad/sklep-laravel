@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+// pola zamówienia zapisywalne przez create()/update()
 #[Fillable([
     'user_id', 'total', 'status',
     'shipping_name', 'shipping_phone', 'shipping_address',

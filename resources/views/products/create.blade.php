@@ -16,7 +16,9 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
 <a href="{{ route('products.index') }}" class="back">← Lista produktów</a>
 <div class="form-card wide">
     <h1>Dodaj produkt</h1>
+    {{-- enctype multipart/form-data = konieczne do wysyłania plików (zdjęcia) --}}
     <form method="POST" action="{{ route('products.store') }}" enctype="multipart/form-data">
+        {{-- @csrf = ukryty token chroniący formularz (bez niego błąd 419) --}}
         @csrf
         @include('products._form')
         <button type="submit" class="btn">Zapisz produkt</button>

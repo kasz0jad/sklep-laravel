@@ -34,8 +34,10 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
             </form>
 
             <nav class="icons">
+                {{-- @auth = widzi zalogowany; @else = gość --}}
                 @auth
                     <a href="{{ route('profile.edit') }}">Konto</a>
+                    {{-- klient: link do zamówień; pozostałe role: link do panelu (/dashboard) --}}
                     @if (auth()->user()->role === 'klient')
                         <a href="{{ route('orders.index') }}">Zamówienia</a>
                     @else
@@ -68,6 +70,7 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
             @if (session('success'))
                 <div class="alert alert-success">{{ session('success') }}</div>
             @endif
+            {{-- tu wyświetlają się WSZYSTKIE błędy walidacji z każdego formularza (treść: lang/pl/validation.php) --}}
             @if ($errors->any())
                 <div class="alert alert-error">
                     <ul>
@@ -78,6 +81,7 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
                 </div>
             @endif
 
+            {{-- tu wstawia się treść konkretnej strony (@section('content')) --}}
             @yield('content')
         </div>
     </main>
@@ -106,6 +110,7 @@ GDZIE SZUKAĆ RESZTY (połączone pliki):
         </div>
     </footer>
 
+    {{-- skrypty z podstron (@push('scripts')) --}}
     @stack('scripts')
 </body>
 </html>
