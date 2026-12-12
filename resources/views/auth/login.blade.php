@@ -1,7 +1,7 @@
-@extends('layouts.app')
-@section('title', 'Logowanie')
+@extends('layouts.app')     {{-- wstaw mnie w ten szablon --}}
+@section('title', 'Logowanie')      {{-- tytuł karty przeglądarki --}}
 
-@section('content')
+@section('content')     {{-- moja zawartość --}}
 <div class="form-card narrow">
     <h1>Logowanie</h1>
     <form method="POST" action="/login">

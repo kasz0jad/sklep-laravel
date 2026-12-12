@@ -11,10 +11,12 @@ use Illuminate\Validation\Rule;
 
 class OrderController extends Controller
 {
+    // lista statusów do wyboru w formularzu -> status 'anulowane' nadaje tylko usunięcie, a anulowanego zamówienia nie można już edytować
     public const STATUSES = ['nowe', 'w realizacji', 'wysłane', 'zrealizowane'];
 
     public function index()
     {
+        // "Order::with('user')" dociąga razem z zamówieniem jego właściciela
         $orders = Order::with('user')->latest()->get();
         return view('admin.orders.index', compact('orders'));
     }
@@ -64,18 +66,22 @@ class OrderController extends Controller
     public function destroy(Order $order)
     {
         $cancelled = DB::transaction(function () use ($order) {
+            // lockForUpdate blokuje zamówienie w transakcji
             $order = Order::whereKey($order->id)->lockForUpdate()->first();
 
+            // jeżeli jest już anulowane - nic nie robi
             if ($order->status === 'anulowane') {
                 return false;
             }
 
+            // dla każdej pozycji oddaje towar do magazynu
             foreach ($order->items as $item) {
                 if ($item->product_id) {
                     Product::where('id', $item->product_id)->increment('stock', $item->quantity);
                 }
             }
 
+            // ustawia status anulowane -> rekord zostaje w bazie a klient widzi swoje zamówienie jako anulowane
             $order->update(['status' => 'anulowane']);
 
             return true;

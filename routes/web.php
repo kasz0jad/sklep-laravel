@@ -54,6 +54,7 @@ Route::middleware(['auth', 'role:moderator,admin'])->group(function () {
         return view('moderator.index');
     });
 
+    // CRUD: index - > read, show -> read, create/store -> create, edit/update -> update, destroy -> delete
     Route::prefix('produkty')->name('products.')->group(function () {
         Route::get('/', [ProductController::class, 'index'])->name('index');
         Route::get('/create', [ProductController::class, 'create'])->name('create');
@@ -70,6 +71,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
         return view('admin.index');
     })->name('index');
 
+    // cała klasa podpięta pod jedną linią "Route::resource('users', UserController::class)" która sama tworzy 7 tras CRUD
     Route::resource('users', UserController::class);
     Route::resource('orders', AdminOrderController::class)->only(['index', 'show', 'edit', 'update', 'destroy']);
 });

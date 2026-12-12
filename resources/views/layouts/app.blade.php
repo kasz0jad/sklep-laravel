@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1"> 
     <title>@yield('title', 'Sklep') – LUMA</title>
     <link rel="stylesheet" href="{{ asset('css/base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/shop.css') }}">
@@ -10,8 +10,6 @@
     <link rel="stylesheet" href="{{ asset('css/panel.css') }}">
 </head>
 <body>
-    <div class="topbar">Darmowa dostawa od 200 zł</div>
-
     <header class="header">
         <div class="container header-row">
             <a href="{{ route('shop') }}" class="logo"><img src="{{ asset('images/logo.svg') }}" alt="LUMA"></a>

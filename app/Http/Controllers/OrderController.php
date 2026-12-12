@@ -13,12 +13,14 @@ class OrderController extends Controller
 {
     public function index()
     {
+        // Pobiera zamówienia tylko zalogowanego użytkownika
         $orders = Order::where('user_id', auth()->id())->latest()->get();
         return view('orders.index', compact('orders'));
     }
 
     public function show(Order $order)
     {
+        // Blokada - jeśli zamówienie nie jest użytkownika (nr zamówienia w adresie) -> daje error 403
         abort_unless($order->user_id === auth()->id(), 403);
 
         $order->load('items');
@@ -53,11 +55,16 @@ class OrderController extends Controller
     public function store(Request $request)
     {
         $shipping = $request->validate([
+            // imie i nazwisko - litery (także polskie), spacje, myślnik
             'shipping_name' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\s\-]+$/u'],
+            // telefon - dokładnie 9 cyfr (dodać /^(\+48)?\d{9}$/ jeśli ma byc również kierunkowy)
             'shipping_phone' => ['required', 'regex:/^\d{9}$/'],
             'shipping_street' => ['nullable', 'string', 'max:255', 'regex:/^[\p{L}0-9\s\.\-]+$/u'],
+            // numer domu - cyfry + litery + ukośnik, np. 12, 12A, 12/5
             'shipping_house_number' => ['required', 'regex:/^\d{1,4}[A-Za-z]?(\/\d{1,4}[A-Za-z]?)?$/'],
+            // kod pocztowy - format 00-000 ale nie samo '00-000'
             'shipping_postcode' => ['required', 'regex:/^\d{2}-\d{3}$/', 'not_in:00-000'],
+            // miasto - litery, spacje, kropka, myślnik
             'shipping_city' => ['required', 'string', 'max:100', 'regex:/^[\p{L}\s\.\-]+$/u'],
             'save_address' => ['nullable', 'boolean'],
         ]);
@@ -65,11 +72,13 @@ class OrderController extends Controller
         $cart = session('cart', []);
 
         if (empty($cart)) {
-            return redirect()->route('cart.index')->withErrors(['cart' => 'Koszyk jest pusta.']);
+            return redirect()->route('cart.index')->withErrors(['cart' => 'Koszyk jest pusty.']);
         }
 
         try {
+            // zasada "wszystko albo nic" -> jeżeli poleci wyjątek, baza cofa wszystkie zmiany (cały wątek! (aż do catch))
             $order = DB::transaction(function () use ($cart, $shipping) {
+                // lockForUpdate blokuje wiersze produktów na czas transakcji, gdyby np. dwie osoby upowały ostatnią sztukę
                 $products = Product::whereIn('id', array_keys($cart))->lockForUpdate()->get();
 
                 if ($products->isEmpty()) {
@@ -79,6 +88,7 @@ class OrderController extends Controller
                 $total = 0;
                 foreach ($products as $p) {
                     if ($cart[$p->id] > $p->stock) {
+                        // jeżeli ktoś chce więcej, niż jest na magazynie - wyjątek cofa transakcję, a catch wraca do koszyka z komunikatem
                         throw new RuntimeException("Brak wystarczającej ilości: {$p->name}");
                     }
                     $total += $p->price * $cart[$p->id];
@@ -101,6 +111,7 @@ class OrderController extends Controller
                     'shipping_city' => $shipping['shipping_city'],
                 ]);
 
+                // pętla dla każdego produktu tworzy OrderItem i zmniejsza stan magazynu
                 foreach ($products as $p) {
                     $qty = $cart[$p->id];
                     OrderItem::create([
@@ -119,6 +130,7 @@ class OrderController extends Controller
             return redirect()->route('cart.index')->withErrors(['cart' => $e->getMessage()]);
         }
 
+        // jeżeli zaznaczona opcja save_address -> adres zapisuje sięteż w koncie użytkownika
        if ($request->boolean('save_address')) {
             $request->user()->update([
                 'phone' => $shipping['shipping_phone'],
@@ -129,6 +141,7 @@ class OrderController extends Controller
             ]);
         }
 
+        // czyści koszyk sesji i przekierowuje do podglądu zamówienia
         session()->forget('cart');
 
         return redirect()->route('orders.show', $order)->with('success', 'Zamówienie zostało złożone.');

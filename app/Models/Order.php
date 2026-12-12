@@ -14,11 +14,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 ])]
 class Order extends Model
 {
+    // jedno zamówienie ma wiele pozycji
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
     }
 
+    // zamówienie nalezy do jednego użytkownika
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

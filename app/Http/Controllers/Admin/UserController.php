@@ -27,6 +27,7 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
+        // imię z regexem, email musi być poprawny i unikalny w tabeli users, hasło co najmniej 8 znaków, rola tylko z listy, telefob opcjonalnie 9 cyfr
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\s\-]+$/u'],
             'email' => 'required|email|unique:users,email',
@@ -35,6 +36,7 @@ class UserController extends Controller
             'phone' => ['nullable', 'regex:/^\d{9}$/'],
         ]);
 
+        // zapisuje użytkownika
         User::create($data);
 
         return redirect()->route('admin.users.index')->with('success', 'Użytkownik został dodany.');
@@ -49,12 +51,14 @@ class UserController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\s\-]+$/u'],
+            // "Rule::unique('users', 'email')->ignore($user->id)" oznacza: email musi być unikalny z wyjątkiem tego użytkownika (przy edycji, np. numeru telefonu - zapisuje też email i bez tego uznało by za duplikat w bazie)
             'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => 'nullable|string|min:8',
             'role' => ['required', Rule::in(['klient', 'moderator', 'admin'])],
             'phone' => ['nullable', 'regex:/^\d{9}$/'],
         ]);
 
+        // jeżeli hasło zostawione puste "unset($data['password'])" usuwa je z danych (puste pole nie nadpisuje starego hasła pustym tekstem)
         if (empty($data['password'])) {
             unset($data['password']);
         }
@@ -64,6 +68,7 @@ class UserController extends Controller
         return redirect()->route('admin.users.index')->with('success', 'Dane użytkownika zostały zmienione.');
     }
 
+    // admin nie może usunąć samego siebie
     public function destroy(User $user)
     {
         if ($user->id === auth()->id()) {
